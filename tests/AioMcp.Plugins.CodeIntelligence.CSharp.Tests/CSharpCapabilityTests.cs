@@ -332,6 +332,7 @@ namespace AioMcp.Plugins.CodeIntelligence.CSharp.Tests
             public IPluginLogger Logger => null!;
             public IProjectContext Project { get; }
             public JsonElement Configuration => default;
+            public AIO.Sdk.Eventing.IEventBus Events => null!;
             public bool HasPermission(AioPermission permission) => true;
         }
 

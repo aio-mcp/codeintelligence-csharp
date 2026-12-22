@@ -7,7 +7,7 @@
         <RootNamespace>AioMcp.Plugins.CodeIntelligence.CSharp</RootNamespace>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <PackageId>AioMcp.Plugins.CodeIntelligence.CSharp</PackageId>
-        <Version>1.0.0</Version>
+        <Version>1.0.1</Version>
         <Title>AIO Code Intelligence — C#</Title>
         <Description>C# language module for AIO Code Intelligence: syntax rules, declarative C# grammar, symbol search, full-symbol reads and precision edits for .cs and .csx files.</Description>
         <Authors>aio-mcp</Authors>
@@ -35,13 +35,13 @@
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' != 'true'">
-        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.0.0" />
-        <PackageReference Include="AIO.Sdk" Version="0.0.1" />
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.0.1" />
+        <PackageReference Include="AIO.Sdk" Version="0.0.4" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' == 'true'">
         <ProjectReference Include="..\codeintelligence\modules\Sdk\Source\AioMcp.Plugins.CodeIntelligence.Sdk.csproj" />
-        <PackageReference Include="AIO.Sdk" Version="0.0.1" />
+        <PackageReference Include="AIO.Sdk" Version="0.0.4" />
     </ItemGroup>
 
 </Project>

@@ -29,7 +29,7 @@ The C# module is a global AIO MCP plugin. Install it once and use it from every 
 dotnet tool install --global AIO.Core
 
 aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.1 --grant --trust
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.1 --grant --trust
 ```
 
 `aio-mcp` downloads the NuGet packages, resolves dependencies and installs the plugins into the global `~/.aiomcp/extensions/` directory. The C# plugin declares a dependency on `aio.code-intelligence`, so both are installed globally once. See the [installation guide](https://aio-mcp.github.io/codeintelligence-csharp/install/) for details.

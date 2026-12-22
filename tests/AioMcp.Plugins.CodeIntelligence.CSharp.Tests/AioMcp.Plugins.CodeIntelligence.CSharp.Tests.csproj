@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceProjects)' != 'true'">
-        <PackageReference Include="AioMcp.Plugins.CodeIntelligence" Version="1.0.0" />
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence" Version="1.0.1" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceProjects)' == 'true'">

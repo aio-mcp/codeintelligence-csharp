@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>AioMcp.Plugins.CodeIntelligence.CSharp</RootNamespace>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <UseLocalCodeIntelligenceSdk Condition="'$(UseLocalCodeIntelligenceSdk)' == ''">false</UseLocalCodeIntelligenceSdk>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="tests\**\*.cs" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' != 'true'">
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.0.0" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' == 'true'">
+        <ProjectReference Include="..\codeintelligence\modules\Sdk\Source\AioMcp.Plugins.CodeIntelligence.Sdk.csproj" />
+    </ItemGroup>
+
+</Project>

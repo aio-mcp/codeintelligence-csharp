@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AioMcp.Plugins.CodeIntelligence.CSharp.csproj" />
+  <Project Path="tests\AioMcp.Plugins.CodeIntelligence.CSharp.Tests\AioMcp.Plugins.CodeIntelligence.CSharp.Tests.csproj" />
+</Solution>

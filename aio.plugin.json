@@ -1,8 +1,8 @@
 {
   "id": "aio.code-intelligence.csharp",
   "name": "AIO Code Intelligence — C#",
-  "version": "1.0.1",
-  "description": "C# language support for AIO Code Intelligence: syntax rules, grammar, symbols, full-symbol reads and precision edits for .cs and .csx files.",
+  "version": "1.1.0",
+  "description": "C# language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured build diagnostics and focused C# engineering guidance.",
   "publisher": "aio-plugins",
   "sdkVersion": "1.0.0",
   "entryAssembly": "AioMcp.Plugins.CodeIntelligence.CSharp.dll",
@@ -10,10 +10,45 @@
   "dependencies": [
     {
       "id": "aio.code-intelligence",
-      "version": ">=1.0.0",
+      "version": ">=1.0.2",
       "optional": false
     }
   ],
-  "permissions": [],
-  "contributions": {}
+  "permissions": [
+    "FileSystemRead",
+    "ProcessExecution"
+  ],
+  "contributions": {
+    "categories": [
+      "software.csharp-engineering"
+    ],
+    "capabilities": [
+      "codeintelligence.csharp.project.inspect",
+      "codeintelligence.csharp.diagnostics"
+    ],
+    "skills": [
+      "csharp-engineering",
+      "csharp-solid",
+      "csharp-dry",
+      "csharp-kiss",
+      "csharp-yagni",
+      "csharp-architecture",
+      "csharp-project-structure",
+      "csharp-api-design",
+      "csharp-language-and-types",
+      "csharp-linq-and-collections",
+      "csharp-errors-and-resources",
+      "csharp-async",
+      "csharp-concurrency",
+      "csharp-dependency-injection",
+      "csharp-unit-testing",
+      "csharp-performance",
+      "csharp-memory-management",
+      "csharp-static-analysis",
+      "csharp-code-quality",
+      "csharp-security",
+      "csharp-build-and-ci",
+      "csharp-technical-debt"
+    ]
+  }
 }

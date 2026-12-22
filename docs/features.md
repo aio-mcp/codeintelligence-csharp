@@ -140,3 +140,54 @@ dotnet test CodeIntelligence.CSharp.slnx \
   --filter "FullyQualifiedName~CSharpEndToEndTests" \
   --logger "console;verbosity=detailed"
 ```
+
+
+## C# engineering skills
+
+The plugin contributes 22 individually discoverable skills to the existing AIO MCP skill registry. Search with `search_skills`, load one with `load_skill`, or let `prepare_task` rank skills against a task description. See [C# Engineering Skills]({{ '/skills/' | relative_url }}) for the full list and task-routing examples.
+
+```json
+{ "query": "slow C# hot path allocations", "file_type": ".cs" }
+```
+
+```json
+{ "skill_id": "csharp-performance" }
+```
+
+## Project inspection
+
+`codeintelligence.csharp.project.inspect` reads `.csproj`, `.sln` and `.slnx` metadata without compiling:
+
+- Target framework(s), language version, nullable/implicit usings settings.
+- Treat-warnings-as-errors, warnings-as-errors, NoWarn, analyzer level/mode.
+- PackageReference and ProjectReference dependencies.
+- Test project detection from `IsTestProject` and test packages.
+- `.editorconfig` diagnostic/style rules and `Directory.Build.props` presence.
+
+```json
+{
+  "capability_id": "codeintelligence.csharp.project.inspect",
+  "arguments": { "path": "src/App/App.csproj" }
+}
+```
+
+## Structured build diagnostics
+
+`codeintelligence.csharp.diagnostics` runs `dotnet build` and parses compiler, analyzer, NuGet and MSBuild output into structured diagnostics:
+
+- Diagnostic id, severity, message and origin (`compiler`, `analyzer`, `nuget`, `msbuild`).
+- Project-relative file, line and column where available.
+- Suggested remediation for common compiler/analyzer/NuGet diagnostics.
+- Severity filtering and `max_diagnostics` pagination.
+- `configuration` (`Debug`/`Release`) and `no_restore` options.
+
+```json
+{
+  "capability_id": "codeintelligence.csharp.diagnostics",
+  "arguments": { "path": "MyApp.slnx", "configuration": "Release", "severity": "warning" }
+}
+```
+
+## Targeted symbol context
+
+Generic Code Intelligence adds `codeintelligence.symbol.context`, which returns a symbol declaration (with preceding documentation comment), enclosing namespaces/types, sibling members and cross-file identifier references. Use it before refactoring or investigating a specific method, type or dependency chain.

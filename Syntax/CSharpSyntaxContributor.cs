@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using AioMcp.Plugins.CodeIntelligence.Sdk.Syntax;
 using AioMcp.Plugins.CodeIntelligence.Sdk.Tokenisation;
 
@@ -118,11 +117,20 @@ namespace AioMcp.Plugins.CodeIntelligence.CSharp
         /// <param name="registration">The system-provided syntax registration surface.</param>
         public void RegisterTokenKinds(ISyntaxRegistration registration)
         {
+            RegisterKeywords(registration);
+            RegisterLiteralsAndComments(registration);
+        }
+
+        private static void RegisterKeywords(ISyntaxRegistration registration)
+        {
             foreach (var (keyword, kind) in Keywords)
             {
                 registration.When(keyword, kind);
             }
+        }
 
+        private static void RegisterLiteralsAndComments(ISyntaxRegistration registration)
+        {
             registration.RegisterStringType('"');
             registration.RegisterStringType('\'');
             registration.RegisterLineComment("//");

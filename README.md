@@ -28,14 +28,18 @@ The C# module is a global AIO MCP plugin. Install it once and use it from every 
 ```bash
 dotnet tool install --global AIO.Core
 
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.1 --grant --trust
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.1 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.2 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.1.0 --grant --trust
 ```
 
 `aio-mcp` downloads the NuGet packages, resolves dependencies and installs the plugins into the global `~/.aiomcp/extensions/` directory. The C# plugin declares a dependency on `aio.code-intelligence`, so both are installed globally once. See the [installation guide](https://aio-mcp.github.io/codeintelligence-csharp/install/) for details.
 
 ## Features
 
+- **C# engineering skills** — 22 focused, individually loadable skills covering SOLID, DRY, KISS, YAGNI, architecture, project structure, API design, modern C#, LINQ/collections, async, concurrency, DI/logging, testing, performance, memory, static analysis, code quality, security, build/CI and technical debt, exposed through the existing AIO MCP skill registry.
+- **C# project inspection** — `codeintelligence.csharp.project.inspect` reports target frameworks, language version, nullable/analyzer settings, packages, project references, test projects and `.editorconfig` diagnostics.
+- **Structured build diagnostics** — `codeintelligence.csharp.diagnostics` runs `dotnet build` and returns compiler/analyzer/MSBuild diagnostics with id, severity, file, line, column, origin and suggested remediation.
+- **Targeted symbol context** — generic `codeintelligence.symbol.context` returns a symbol declaration, enclosing containers, sibling members and cross-file references for focused investigation.
 - **C# tokenisation** — C# keywords, built-in type keywords, strings and line/block/documentation comments.
 - **Declarative grammar** — file-scoped and block namespaces, using directives, classes, interfaces, structs, records, enums, delegates, modifiers, attributes, constructors, destructors, methods, expression bodies, properties, fields, events, generics, nullable/array/pointer types and parameters with default values.
 - **`codeintelligence.symbol.search`** — wildcard/kind/path searches for C# declarations and parameters with qualified names and source positions.
@@ -61,7 +65,7 @@ dotnet test CodeIntelligence.CSharp.slnx \
   --logger "console;verbosity=detailed"
 ```
 
-The project references the published NuGet package `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.0` by default. When the sibling `../codeintelligence` repository is present, tests use its local plugin project automatically; to use the local SDK explicitly:
+The project references the published NuGet package `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.2` by default. When the sibling `../codeintelligence` repository is present, tests use its local plugin project automatically; to use the local SDK explicitly:
 
 ```bash
 dotnet test CodeIntelligence.CSharp.slnx -p:UseLocalCodeIntelligenceSdk=true
@@ -92,7 +96,8 @@ aio-mcp --plugin ../codeintelligence/modules/AioPlugin/Source --project ./sample
 
 - [Introduction](https://aio-mcp.github.io/codeintelligence-csharp/) — overview and quick start.
 - [Installation](https://aio-mcp.github.io/codeintelligence-csharp/install/) — NuGet install and local loading.
-- [Features](https://aio-mcp.github.io/codeintelligence-csharp/features/) — tokenisation, grammar, symbols, reads and edits.
+- [Features](https://aio-mcp.github.io/codeintelligence-csharp/features/) — tokenisation, grammar, symbols, reads, edits, project inspection and diagnostics.
+- [C# Engineering Skills](https://aio-mcp.github.io/codeintelligence-csharp/skills/) — the 22 skills and how to discover/load them through MCP.
 - [Development & Testing](https://aio-mcp.github.io/codeintelligence-csharp/development/) — build, tests, local workflows and releases.
 - [AIO Code Intelligence](https://aio-mcp.github.io/code-intelligence/) — the host plugin and SDK documentation.
 

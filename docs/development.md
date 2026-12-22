@@ -24,7 +24,7 @@ Run the full test suite:
 dotnet test CodeIntelligence.CSharp.slnx
 ```
 
-The tests cover syntax and file extension contributions, symbol search/read capabilities, precision edits and a complex end-to-end scenario that compiles and executes the edited C# project.
+The tests cover syntax and file extension contributions, skill registration/content, project inspection and structured diagnostics, symbol search/read capabilities, precision edits and a complex end-to-end scenario that compiles and executes the edited C# project.
 
 ### Complex end-to-end test
 
@@ -40,7 +40,7 @@ The test prints the temporary project path, initial and edited files, symbol sea
 
 ### Local Code Intelligence projects
 
-By default the module references the published `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.0` NuGet package. When the sibling `../codeintelligence` repository is present, the test project references the local Code Intelligence plugin project automatically. You can also force local SDK/project references explicitly:
+By default the module references the published `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.2` NuGet package. When the sibling `../codeintelligence` repository is present, the test project references the local Code Intelligence plugin project automatically. You can also force local SDK/project references explicitly:
 
 ```bash
 dotnet test CodeIntelligence.CSharp.slnx -p:UseLocalCodeIntelligenceSdk=true
@@ -53,7 +53,7 @@ Without the sibling repository, the test project references the published `AioMc
 Install the published plugin globally for normal use:
 
 ```bash
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.1 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.1.0 --grant --trust
 ```
 
 Omit the version to install the latest published release. The install can be verified with `get_platform_status` through an MCP client or by inspecting plugin diagnostics in `~/.aiomcp/logs/aio.log`.
@@ -75,11 +75,12 @@ Or configure `plugins["aio.code-intelligence"].settings.languagePlugins` in `aio
 
 | Path | Purpose |
 |---|---|
-| `CSharpPlugin.cs` | Global AIO MCP plugin entry point (`aio.code-intelligence.csharp`). |
+| `Plugins/CSharpPlugin.cs` | Global AIO MCP plugin entry point (`aio.code-intelligence.csharp`); registers skills, category and capabilities. |
 | `aio.plugin.json` | Global plugin manifest installed with `aio-mcp install`. |
-| `CSharpSyntaxContributor.cs` | C# keyword, string and comment rules. |
-| `CSharpGrammarContributor.cs` | Declarative C# grammar and AST node builders. |
-| `CSharpFileExtensionHandler.cs` | `.cs` and `.csx` extension support. |
+| `Syntax/` | C# keyword/string/comment contributor and `.cs`/`.csx` file extension handler. |
+| `Grammar/` | Declarative C# grammar split across shared rules, members, type declarations and namespaces. |
+| `Skills/` | Skill metadata catalog and embedded Markdown guidance for 22 C# engineering skills. |
+| `Capabilities/` | C# project inspection capability and structured `dotnet build` diagnostics capability. |
 | `AioMcp.Plugins.CodeIntelligence.CSharp.csproj` | NuGet library package configuration. |
 | `tests/` | xUnit unit, capability and end-to-end tests. |
 | `docs/` | Jekyll documentation site published to GitHub Pages. |

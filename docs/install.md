@@ -30,8 +30,8 @@ dotnet tool update --global AIO.Core
 Install the Code Intelligence plugin and the C# language plugin once:
 
 ```bash
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.1 --grant --trust
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.1 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.2 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.1.0 --grant --trust
 ```
 
 `aio-mcp` downloads the NuGet package, resolves its dependencies, and copies the plugin payload into the global AIO MCP home under `~/.aiomcp/extensions/`. The plugins load automatically on startup for every project. No project-level `dotnet add package`, `PackageReference` or helper script is required.
@@ -41,7 +41,7 @@ aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.1 --grant --tru
 | `aio.code-intelligence` | Tokenisation, grammar AST, symbol search/read and precision edit capabilities. |
 | `aio.code-intelligence.csharp` | C# syntax rules, declarative C# grammar, semantic symbols and `.cs`/`.csx` file handling. |
 
-`--grant` grants the plugins their declared permissions (`FileSystemRead` and `FileSystemWrite` for Code Intelligence). `--trust` marks the plugins and their skills as trusted.
+`--grant` grants the plugins their declared permissions (`FileSystemRead` and `FileSystemWrite` for Code Intelligence; `FileSystemRead` and `ProcessExecution` for the C# plugin so build diagnostics can run `dotnet build`). `--trust` marks the plugins and their skills as trusted.
 
 To install the latest published version instead of pinning a version:
 
@@ -83,7 +83,7 @@ You can also check installed plugin status with `get_platform_status`, or inspec
 |---|---|
 | .NET SDK / runtime | .NET 10 |
 | AIO MCP CLI | `aio-mcp` (`AIO.Core`) with NuGet plugin source support |
-| AIO Code Intelligence plugin | `aio.code-intelligence` `1.0.0` or later |
+| AIO Code Intelligence plugin | `aio.code-intelligence` `1.0.2` or later |
 | Supported file extensions | `.cs`, `.csx` |
 
 For contributor workflows that load an unpacked local build without installing it globally, see [Development & Testing]({{ '/development/' | relative_url }}).

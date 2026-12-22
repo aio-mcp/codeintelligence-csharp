@@ -81,7 +81,7 @@ Or configure `plugins["aio.code-intelligence"].settings.languagePlugins` in `aio
 
 ## Publishing a release
 
-1. Configure trusted publishing for `AioMcp.Plugins.CodeIntelligence.CSharp` on nuget.org for the `aio-mcp/codeintelligence-csharp` repository and the `release` environment.
+1. Configure trusted publishing for `AioMcp.Plugins.CodeIntelligence.CSharp` on nuget.org for the `aio-mcp/codeintelligence-csharp` repository.
 2. Add the repository secret `NUGET_USER` with your nuget.org username.
 3. Push the `main` branch so CI and Pages build successfully.
 4. Create a GitHub release with a semantic version tag such as `v1.0.0`.

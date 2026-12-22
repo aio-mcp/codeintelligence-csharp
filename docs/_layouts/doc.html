@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<div class="container docs-layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Guide</div>
+      <a href="{{ '/' | relative_url }}" {% if page.url == "/" %}class="active" aria-current="page"{% endif %}>Introduction</a>
+      <a href="{{ '/install/' | relative_url }}" {% if page.url == "/install/" %}class="active" aria-current="page"{% endif %}>Installation</a>
+      <a href="{{ '/features/' | relative_url }}" {% if page.url == "/features/" %}class="active" aria-current="page"{% endif %}>Features</a>
+      <a href="{{ '/development/' | relative_url }}" {% if page.url == "/development/" %}class="active" aria-current="page"{% endif %}>Development &amp; Testing</a>
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-heading">NuGet</div>
+      <a href="https://www.nuget.org/packages/AioMcp.Plugins.CodeIntelligence.CSharp" target="_blank" rel="noopener">C# Module ↗</a>
+      <a href="https://www.nuget.org/packages/AioMcp.Plugins.CodeIntelligence.Sdk" target="_blank" rel="noopener">Code Intelligence SDK ↗</a>
+      <a href="https://www.nuget.org/packages/AioMcp.Plugins.CodeIntelligence" target="_blank" rel="noopener">Code Intelligence Plugin ↗</a>
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-heading">AIO MCP</div>
+      <a href="https://aio-mcp.github.io/core/" target="_blank" rel="noopener">Documentation ↗</a>
+      <a href="https://aio-mcp.github.io/code-intelligence/" target="_blank" rel="noopener">Code Intelligence Docs ↗</a>
+      <a href="https://www.nuget.org/packages/AIO.Sdk" target="_blank" rel="noopener">AIO.Sdk on NuGet ↗</a>
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Links</div>
+      <a href="https://github.com/aio-mcp/codeintelligence-csharp" target="_blank" rel="noopener">GitHub Repository ↗</a>
+    </div>
+  </aside>
+
+  <article class="docs-content">
+    {{ content }}
+  </article>
+</div>

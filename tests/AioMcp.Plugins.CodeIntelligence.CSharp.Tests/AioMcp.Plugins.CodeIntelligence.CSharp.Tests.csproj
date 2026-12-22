@@ -6,6 +6,8 @@
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <UseLocalCodeIntelligenceProjects Condition="'$(UseLocalCodeIntelligenceProjects)' == '' and Exists('..\..\..\codeintelligence\modules\AioPlugin\Source\AioMcp.Plugins.CodeIntelligence.csproj')">true</UseLocalCodeIntelligenceProjects>
+        <UseLocalCodeIntelligenceProjects Condition="'$(UseLocalCodeIntelligenceProjects)' == ''">false</UseLocalCodeIntelligenceProjects>
     </PropertyGroup>
 
     <ItemGroup>
@@ -16,6 +18,13 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\AioMcp.Plugins.CodeIntelligence.CSharp.csproj" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceProjects)' != 'true'">
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence" Version="1.0.0" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseLocalCodeIntelligenceProjects)' == 'true'">
         <ProjectReference Include="..\..\..\codeintelligence\modules\AioPlugin\Source\AioMcp.Plugins.CodeIntelligence.csproj" />
     </ItemGroup>
 

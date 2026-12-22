@@ -1,0 +1,32 @@
+title: AIO Code Intelligence — C#
+tagline: C# language support for AIO Code Intelligence
+description: >-
+  The AIO Code Intelligence C# module contributes C# keywords, strings, comments, a declarative
+  C# grammar, semantic symbols, full-symbol reads and precision edits for .cs and .csx files.
+url: "https://aio-mcp.github.io"
+baseurl: "/codeintelligence-csharp"
+repository: aio-mcp/codeintelligence-csharp
+
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+permalink: pretty
+
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "doc"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock

@@ -1,4 +1,7 @@
 .idea
+.vscode
 bin
 obj
+artifacts
 *.DotSettings.*
+.DS_Store

@@ -1,53 +1,72 @@
 ---
 layout: doc
 title: Installation
-description: Install AIO Code Intelligence — C# from NuGet and enable C# language support in Code Intelligence.
+description: Install the C# language plugin globally for AIO Code Intelligence with aio-mcp and use it from any project.
 permalink: /install/
 ---
 
 # Installation
 
-AIO Code Intelligence — C# is distributed on NuGet as `AioMcp.Plugins.CodeIntelligence.CSharp`. It targets .NET 10 and references `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.0`.
+AIO Code Intelligence — C# is a global [AIO MCP](https://aio-mcp.github.io/core/) plugin for [AIO Code Intelligence](https://aio-mcp.github.io/code-intelligence/). Install it once into the global AIO MCP extensions directory and use it from every C# project without adding package references to each repository.
 
-## Install the NuGet package
+It is distributed on NuGet as `AioMcp.Plugins.CodeIntelligence.CSharp` and targets .NET 10.
 
-Add the package to the project or host that loads AIO Code Intelligence:
+## 1. Install the AIO MCP CLI
+
+If you do not already have the `aio-mcp` command:
 
 ```bash
-dotnet add package AioMcp.Plugins.CodeIntelligence.CSharp
+dotnet tool install --global AIO.Core
 ```
 
-Or add the package reference directly to the project file:
+## 2. Install the plugins globally
 
-```xml
-<ItemGroup>
-  <PackageReference Include="AioMcp.Plugins.CodeIntelligence.CSharp" Version="1.0.0" />
-</ItemGroup>
+Install the Code Intelligence plugin and the C# language plugin once:
+
+```bash
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
 ```
 
-Package Manager console:
+The plugins are copied into the global AIO MCP home under `~/.aiomcp/extensions/` and loaded automatically on startup for every project. No project-level `dotnet add package` or `PackageReference` is required.
 
-```powershell
-Install-Package AioMcp.Plugins.CodeIntelligence.CSharp
+<div class="callout warn">
+If your installed <code>aio-mcp</code> version cannot resolve <code>nuget:</code> sources yet, use the source install below or update the AIO MCP CLI.
+</div>
+
+Both plugins are installed globally, not into the current project:
+
+| Installed plugin | Purpose |
+|---|---|
+| `aio.code-intelligence` | Tokenisation, grammar AST, symbol search/read and precision edit capabilities. |
+| `aio.code-intelligence.csharp` | C# syntax rules, declarative C# grammar, semantic symbols and `.cs`/`.csx` file handling. |
+
+`--grant` grants the plugins their declared permissions (`FileSystemRead` and `FileSystemWrite` for Code Intelligence). `--trust` marks the plugins and their skills as trusted.
+
+## Install from source
+
+If you are working from a clone or before the package is published, install the plugin globally from its build output.
+
+For the C# plugin, run the install script from this repository:
+
+```bash
+./scripts/install.sh
 ```
 
-The package exposes three public contribution types:
+It builds `AioMcp.Plugins.CodeIntelligence.CSharp` in Release and installs `bin/Release/net10.0` globally into `~/.aiomcp/extensions/`.
 
-| Type | Contract | Purpose |
-|---|---|---|
-| `CSharpSyntaxContributor` | `ISyntaxContributor` | C# keywords, built-in types, strings and comments. |
-| `CSharpGrammarContributor` | `IGrammarContributor` | Declarative C# grammar and semantic AST nodes. |
-| `CSharpFileExtensionHandler` | `IFileExtensionHandler` | `.cs` and `.csx` file support. |
+Install the core Code Intelligence plugin the same way from the [code-intelligence repository](https://github.com/aio-mcp/codeintelligence):
 
-## How it gets loaded
+```bash
+dotnet build modules/AioPlugin/Source/AioMcp.Plugins.CodeIntelligence.csproj -c Release
+aio-mcp install modules/AioPlugin/Source/bin/Release/net10.0 --grant --trust
+```
 
-Code Intelligence discovers public implementations of `ISyntaxContributor`, `IGrammarContributor` and `IFileExtensionHandler` from loaded assemblies. When an application or plugin assembly that references the C# package is loaded by the host, Code Intelligence automatically registers the C# syntax contributor, grammar contributor and file extension handler.
-
-Install the Code Intelligence plugin itself alongside this module. See the [AIO Code Intelligence documentation](https://aio-mcp.github.io/code-intelligence/) for host setup and MCP configuration.
+To reinstall after rebuilding, run the same install command again; it replaces the previous version for that plugin id.
 
 ## Verify it works
 
-With a C# project open in the host, search for C# classes:
+Start the MCP host normally for any C# project (no `--plugin` needed once installed globally) and ask Code Intelligence to search classes:
 
 ```json
 {
@@ -68,17 +87,11 @@ Read a C# method, including its preceding XML documentation comment:
 }
 ```
 
-Or run the direct CLI form during development:
+You can also check installed plugin status with `get_platform_status`, or inspect plugin diagnostics in `~/.aiomcp/logs/aio.log`.
 
-```bash
-aio-mcp --this call-capability codeintelligence.symbol.search '{"kind":"class"}'
-```
+## Install a local development build without installing globally
 
-If C# is active, `.cs` and `.csx` files are accepted by symbol search, symbol reads and editing operations.
-
-## Loading a local build instead of NuGet
-
-During development you can load this repository without publishing a package. Build the project, then point Code Intelligence at its project directory, build-output directory, `.csproj` or DLL:
+During development you can load the repository directly without copying it into the global extensions directory. Point Code Intelligence at its project directory, build-output directory, `.csproj` or DLL:
 
 ```bash
 dotnet build CodeIntelligence.CSharp.slnx
@@ -103,10 +116,23 @@ The same paths can be configured in `aio.config`:
 
 Code Intelligence finds the latest assembly under the project's `bin` folder and registers its contributors. See [Development & Testing]({{ '/development/' | relative_url }}) for local build and test commands.
 
+## Plugin contents
+
+The NuGet package and global plugin payload include:
+
+| Item | Description |
+|---|---|
+| `aio.plugin.json` | Global AIO MCP plugin manifest (`aio.code-intelligence.csharp`). |
+| `AioMcp.Plugins.CodeIntelligence.CSharp.dll` | `CSharpPlugin`, `CSharpSyntaxContributor`, `CSharpGrammarContributor` and `CSharpFileExtensionHandler`. |
+| README and XML documentation | Package usage and API documentation. |
+
+The C# plugin depends on the `aio.code-intelligence` plugin; install both globally.
+
 ## Requirements
 
 | Requirement | Version |
 |---|---|
 | .NET SDK / runtime | .NET 10 |
-| AIO Code Intelligence plugin | Uses the public SDK `1.0.0` contracts |
+| AIO MCP CLI | `aio-mcp` (`AIO.Core`) |
+| AIO Code Intelligence plugin | `aio.code-intelligence` `1.0.0` or later |
 | Supported file extensions | `.cs`, `.csx` |

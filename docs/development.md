@@ -48,9 +48,19 @@ dotnet test CodeIntelligence.CSharp.slnx -p:UseLocalCodeIntelligenceSdk=true
 
 Without the sibling repository, the test project references the published `AioMcp.Plugins.CodeIntelligence` package so the solution still restores, builds and packs standalone.
 
+## Global plugin install
+
+Install the built module globally into `~/.aiomcp/extensions/` with the helper script:
+
+```bash
+./scripts/install.sh
+```
+
+It builds the Release configuration and runs `aio-mcp install ./bin/Release/net10.0 --grant --trust`. Once installed, Code Intelligence loads the C# plugin automatically from the global extensions directory in every project. The core `aio.code-intelligence` plugin must also be installed globally (the C# plugin declares a dependency on it).
+
 ## Local plugin loading
 
-Code Intelligence can load this module without publishing it to NuGet. Point `CODE_INTELLIGENCE_LOCAL_PLUGINS` at the project directory, build-output directory, `.csproj` or DLL:
+Code Intelligence can also load this module without installing it globally. Point `CODE_INTELLIGENCE_LOCAL_PLUGINS` at the project directory, build-output directory, `.csproj` or DLL:
 
 ```bash
 dotnet build CodeIntelligence.CSharp.slnx
@@ -65,10 +75,13 @@ Or configure `plugins["aio.code-intelligence"].settings.languagePlugins` in `aio
 
 | Path | Purpose |
 |---|---|
+| `CSharpPlugin.cs` | Global AIO MCP plugin entry point (`aio.code-intelligence.csharp`). |
+| `aio.plugin.json` | Global plugin manifest installed with `aio-mcp install`. |
 | `CSharpSyntaxContributor.cs` | C# keyword, string and comment rules. |
 | `CSharpGrammarContributor.cs` | Declarative C# grammar and AST node builders. |
 | `CSharpFileExtensionHandler.cs` | `.cs` and `.csx` extension support. |
 | `AioMcp.Plugins.CodeIntelligence.CSharp.csproj` | NuGet library package configuration. |
+| `scripts/install.sh` | Builds Release and installs the plugin globally with `aio-mcp install`. |
 | `tests/` | xUnit unit, capability and end-to-end tests. |
 | `docs/` | Jekyll documentation site published to GitHub Pages. |
 | `.github/workflows/` | CI, Pages deployment and NuGet publishing workflows. |

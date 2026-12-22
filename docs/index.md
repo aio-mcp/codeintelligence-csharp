@@ -9,15 +9,18 @@ permalink: /
 
 AIO Code Intelligence — C# is the C# language module for [AIO Code Intelligence](https://aio-mcp.github.io/code-intelligence/) and [AIO MCP](https://aio-mcp.github.io/core/). It plugs into Code Intelligence through the public `AioMcp.Plugins.CodeIntelligence.Sdk` contracts and adds full C# language support for `.cs` and `.csx` files.
 
-The module is published as a NuGet library and is discovered automatically when loaded alongside the Code Intelligence plugin.
+The module is published on NuGet as a global AIO MCP plugin. Install it once and use it from any C# project.
 
-## Install
+## Install globally
 
 ```bash
-dotnet add package AioMcp.Plugins.CodeIntelligence.CSharp
+dotnet tool install --global AIO.Core
+
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
 ```
 
-See [Installation]({{ '/install/' | relative_url }}) for project files, package details and local development loading.
+No project-level package reference is needed. The plugins live in the global AIO MCP extensions directory and load automatically for every project. See [Installation]({{ '/install/' | relative_url }}) for source installs and verification.
 
 ## What it does
 
@@ -30,13 +33,7 @@ See [Installation]({{ '/install/' | relative_url }}) for project files, package 
 
 ## Quick start
 
-Add the package to a project that loads Code Intelligence:
-
-```bash
-dotnet add package AioMcp.Plugins.CodeIntelligence.CSharp
-```
-
-Search a C# project for classes:
+After installing the plugins globally, start the MCP host in any C# project and search for classes:
 
 ```json
 {

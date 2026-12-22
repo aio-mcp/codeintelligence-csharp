@@ -31,14 +31,17 @@
 
     <ItemGroup>
         <None Include="README.md" Pack="true" PackagePath="\" Link="README.md" />
+        <None Include="aio.plugin.json" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="\" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' != 'true'">
         <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.0.0" />
+        <PackageReference Include="AIO.Sdk" Version="0.0.1" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' == 'true'">
         <ProjectReference Include="..\codeintelligence\modules\Sdk\Source\AioMcp.Plugins.CodeIntelligence.Sdk.csproj" />
+        <PackageReference Include="AIO.Sdk" Version="0.0.1" />
     </ItemGroup>
 
 </Project>

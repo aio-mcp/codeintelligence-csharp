@@ -7,7 +7,7 @@ permalink: /features/
 
 # Features
 
-AIO Code Intelligence — C# implements the public Code Intelligence SDK contracts to make existing Code Intelligence capabilities work on C# source files.
+AIO Code Intelligence — C# is installed once as a global AIO MCP plugin and implements the public Code Intelligence SDK contracts to make existing Code Intelligence capabilities work on C# source files in every project.
 
 ## Syntax and tokenisation
 

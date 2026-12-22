@@ -1,0 +1,19 @@
+{
+  "id": "aio.code-intelligence.csharp",
+  "name": "AIO Code Intelligence — C#",
+  "version": "1.0.0",
+  "description": "C# language support for AIO Code Intelligence: syntax rules, grammar, symbols, full-symbol reads and precision edits for .cs and .csx files.",
+  "publisher": "aio-plugins",
+  "sdkVersion": "1.0.0",
+  "entryAssembly": "AioMcp.Plugins.CodeIntelligence.CSharp.dll",
+  "entryType": "AioMcp.Plugins.CodeIntelligence.CSharp.CSharpPlugin",
+  "dependencies": [
+    {
+      "id": "aio.code-intelligence",
+      "version": ">=1.0.0",
+      "optional": false
+    }
+  ],
+  "permissions": [],
+  "contributions": {}
+}

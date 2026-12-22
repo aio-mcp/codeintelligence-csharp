@@ -21,21 +21,24 @@ AIO Code Intelligence — C# is the C# language module for the [AIO Code Intelli
 - `IGrammarContributor` — registers a declarative C# grammar producing AST nodes with semantic `AstNodeType` values.
 - `IFileExtensionHandler` — advertises `.cs` and `.csx` support.
 
-## Install
+## Install globally
+
+The C# module is a global AIO MCP plugin. Install it once and use it from every C# project — no project-level package reference is required:
 
 ```bash
-dotnet add package AioMcp.Plugins.CodeIntelligence.CSharp
+dotnet tool install --global AIO.Core
+
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
 ```
 
-Or add a package reference:
+To install from a clone before publishing:
 
-```xml
-<ItemGroup>
-  <PackageReference Include="AioMcp.Plugins.CodeIntelligence.CSharp" Version="1.0.0" />
-</ItemGroup>
+```bash
+./scripts/install.sh
 ```
 
-Code Intelligence discovers the C# contributors when the module assembly is loaded alongside the plugin. See the [installation guide](https://aio-mcp.github.io/codeintelligence-csharp/install/) for details.
+The script builds Release and runs `aio-mcp install ./bin/Release/net10.0 --grant --trust` into the global `~/.aiomcp/extensions/` directory. The C# plugin declares a dependency on the `aio.code-intelligence` plugin, so install that globally too. See the [installation guide](https://aio-mcp.github.io/codeintelligence-csharp/install/) for details.
 
 ## Features
 

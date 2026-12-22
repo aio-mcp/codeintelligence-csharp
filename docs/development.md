@@ -50,32 +50,17 @@ Without the sibling repository, the test project references the published `AioMc
 
 ## Global plugin install
 
-Install the built module globally into `~/.aiomcp/extensions/` with the helper script:
+Install the published plugin globally for normal use:
 
 ```bash
-./scripts/install.sh
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
 ```
 
-It builds the Release configuration and runs `aio-mcp install ./bin/Release/net10.0 --grant --trust`. Once installed, Code Intelligence loads the C# plugin automatically from the global extensions directory in every project. The core `aio.code-intelligence` plugin must also be installed globally (the C# plugin declares a dependency on it).
+Omit the version to install the latest published release. The install can be verified with `get_platform_status` through an MCP client or by inspecting plugin diagnostics in `~/.aiomcp/logs/aio.log`.
 
-Install directly from the published NuGet package (the script downloads the `.nupkg`, extracts `lib/net10.0`, and calls `aio-mcp install`):
+## Local plugin loading for development
 
-```bash
-./scripts/install.sh --nuget          # latest version
-./scripts/install.sh --nuget 1.0.0    # specific version
-```
-
-Or from any machine without cloning:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/aio-mcp/codeintelligence-csharp/main/scripts/install.sh | bash -s -- --nuget
-```
-
-The script works with the current `aio-mcp` CLI; it does not rely on the `<code>nuget:</code>` reference syntax.
-
-## Local plugin loading
-
-Code Intelligence can also load this module without installing it globally. Point `CODE_INTELLIGENCE_LOCAL_PLUGINS` at the project directory, build-output directory, `.csproj` or DLL:
+Contributors can load this repository directly without installing it globally. Point Code Intelligence at the project directory, build-output directory, `.csproj` or DLL:
 
 ```bash
 dotnet build CodeIntelligence.CSharp.slnx
@@ -96,7 +81,6 @@ Or configure `plugins["aio.code-intelligence"].settings.languagePlugins` in `aio
 | `CSharpGrammarContributor.cs` | Declarative C# grammar and AST node builders. |
 | `CSharpFileExtensionHandler.cs` | `.cs` and `.csx` extension support. |
 | `AioMcp.Plugins.CodeIntelligence.CSharp.csproj` | NuGet library package configuration. |
-| `scripts/install.sh` | Builds Release and installs the plugin globally with `aio-mcp install`. |
 | `tests/` | xUnit unit, capability and end-to-end tests. |
 | `docs/` | Jekyll documentation site published to GitHub Pages. |
 | `.github/workflows/` | CI, Pages deployment and NuGet publishing workflows. |
@@ -105,7 +89,7 @@ Or configure `plugins["aio.code-intelligence"].settings.languagePlugins` in `aio
 
 - **CI** (`.github/workflows/ci.yml`) restores, builds and packs `CodeIntelligence.CSharp.slnx` in Release on pushes to `main` and pull requests.
 - **Deploy Documentation** (`.github/workflows/pages.yml`) builds the Jekyll site from `docs/` and deploys it to GitHub Pages on changes to `docs/**` or the workflow.
-- **Publish NuGet Packages** (`.github/workflows/publish-nuget.yml`) runs when a GitHub release is created. It reads the package version from the release tag (for example `v1.0.0` or `1.0.0`), builds and packs in Release, obtains a short-lived NuGet API key through NuGet trusted publishing (OIDC) and pushes the `.nupkg` to nuget.org.
+- **Publish NuGet Packages** (`.github/workflows/publish-nuget.yml`) runs when a GitHub release is created. It reads the package version from the release tag (for example `v1.0.0` or `1.0.0`), syncs the plugin manifest version, builds and packs in Release, obtains a short-lived NuGet API key through NuGet trusted publishing (OIDC) and pushes the `.nupkg` to nuget.org.
 
 ## Publishing a release
 

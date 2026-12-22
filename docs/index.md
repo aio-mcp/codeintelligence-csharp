@@ -16,15 +16,11 @@ The module is published on NuGet as a global AIO MCP plugin. Install it once and
 ```bash
 dotnet tool install --global AIO.Core
 
-# Install the core Code Intelligence plugin globally
-git clone https://github.com/aio-mcp/codeintelligence.git
-cd codeintelligence && ./scripts/install.sh && cd ..
-
-# Install the C# plugin globally from NuGet
-curl -fsSL https://raw.githubusercontent.com/aio-mcp/codeintelligence-csharp/main/scripts/install.sh | bash -s -- --nuget
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.1 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
 ```
 
-No project-level package reference is needed. The plugins live in the global AIO MCP extensions directory and load automatically for every project. See [Installation]({{ '/install/' | relative_url }}) for source installs and verification.
+No project-level package reference is needed. The plugins live in the global AIO MCP extensions directory and load automatically for every project. See [Installation]({{ '/install/' | relative_url }}) for version pinning, updates and verification.
 
 ## What it does
 

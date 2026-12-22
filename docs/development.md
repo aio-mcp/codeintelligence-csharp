@@ -58,6 +58,21 @@ Install the built module globally into `~/.aiomcp/extensions/` with the helper s
 
 It builds the Release configuration and runs `aio-mcp install ./bin/Release/net10.0 --grant --trust`. Once installed, Code Intelligence loads the C# plugin automatically from the global extensions directory in every project. The core `aio.code-intelligence` plugin must also be installed globally (the C# plugin declares a dependency on it).
 
+Install directly from the published NuGet package (the script downloads the `.nupkg`, extracts `lib/net10.0`, and calls `aio-mcp install`):
+
+```bash
+./scripts/install.sh --nuget          # latest version
+./scripts/install.sh --nuget 1.0.0    # specific version
+```
+
+Or from any machine without cloning:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aio-mcp/codeintelligence-csharp/main/scripts/install.sh | bash -s -- --nuget
+```
+
+The script works with the current `aio-mcp` CLI; it does not rely on the `<code>nuget:</code>` reference syntax.
+
 ## Local plugin loading
 
 Code Intelligence can also load this module without installing it globally. Point `CODE_INTELLIGENCE_LOCAL_PLUGINS` at the project directory, build-output directory, `.csproj` or DLL:

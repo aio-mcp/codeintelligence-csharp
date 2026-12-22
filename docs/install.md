@@ -21,18 +21,22 @@ dotnet tool install --global AIO.Core
 
 ## 2. Install the plugins globally
 
-Install the Code Intelligence plugin and the C# language plugin once:
+Install the Code Intelligence plugin globally from the [codeintelligence repository](https://github.com/aio-mcp/codeintelligence):
 
 ```bash
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.0 --grant --trust
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.0.0 --grant --trust
+git clone https://github.com/aio-mcp/codeintelligence.git
+cd codeintelligence
+./scripts/install.sh
+cd ..
 ```
 
-The plugins are copied into the global AIO MCP home under `~/.aiomcp/extensions/` and loaded automatically on startup for every project. No project-level `dotnet add package` or `PackageReference` is required.
+Install the C# plugin globally from its published NuGet package:
 
-<div class="callout warn">
-If your installed <code>aio-mcp</code> version cannot resolve <code>nuget:</code> sources yet, use the source install below or update the AIO MCP CLI.
-</div>
+```bash
+curl -fsSL https://raw.githubusercontent.com/aio-mcp/codeintelligence-csharp/main/scripts/install.sh | bash -s -- --nuget
+```
+
+The installer script downloads the NuGet package, extracts the plugin payload and invokes `aio-mcp install --grant --trust` into the global AIO MCP home (`~/.aiomcp/extensions/`). This works with the current `aio-mcp` CLI, which accepts plugin directories/manifests as install sources. The plugins load automatically on startup for every project. No project-level `dotnet add package` or `PackageReference` is required.
 
 Both plugins are installed globally, not into the current project:
 
@@ -43,26 +47,19 @@ Both plugins are installed globally, not into the current project:
 
 `--grant` grants the plugins their declared permissions (`FileSystemRead` and `FileSystemWrite` for Code Intelligence). `--trust` marks the plugins and their skills as trusted.
 
-## Install from source
+## Install the C# plugin from source
 
-If you are working from a clone or before the package is published, install the plugin globally from its build output.
-
-For the C# plugin, run the install script from this repository:
+To build and install the C# plugin from a clone instead of NuGet:
 
 ```bash
+git clone https://github.com/aio-mcp/codeintelligence-csharp.git
+cd codeintelligence-csharp
 ./scripts/install.sh
 ```
 
-It builds `AioMcp.Plugins.CodeIntelligence.CSharp` in Release and installs `bin/Release/net10.0` globally into `~/.aiomcp/extensions/`.
+It builds `AioMcp.Plugins.CodeIntelligence.CSharp` in Release and runs `aio-mcp install ./bin/Release/net10.0 --grant --trust`. Pin a package version with `./scripts/install.sh --nuget 1.0.0` (or the same one-liner with `bash -s -- --nuget 1.0.0`).
 
-Install the core Code Intelligence plugin the same way from the [code-intelligence repository](https://github.com/aio-mcp/codeintelligence):
-
-```bash
-dotnet build modules/AioPlugin/Source/AioMcp.Plugins.CodeIntelligence.csproj -c Release
-aio-mcp install modules/AioPlugin/Source/bin/Release/net10.0 --grant --trust
-```
-
-To reinstall after rebuilding, run the same install command again; it replaces the previous version for that plugin id.
+To reinstall after rebuilding, run the same command again; it replaces the previous version for that plugin id.
 
 ## Verify it works
 

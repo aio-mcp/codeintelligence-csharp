@@ -7,7 +7,7 @@
         <RootNamespace>AioMcp.Plugins.CodeIntelligence.CSharp</RootNamespace>
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
         <PackageId>AioMcp.Plugins.CodeIntelligence.CSharp</PackageId>
-        <Version>1.1.0</Version>
+        <Version>1.2.0</Version>
         <Title>AIO Code Intelligence — C#</Title>
         <Description>C# language module and engineering skills for AIO Code Intelligence: syntax rules, declarative grammar, symbols, targeted context, precision edits, project inspection, structured diagnostics and 22 C# engineering skills.</Description>
         <Authors>aio-mcp</Authors>
@@ -17,8 +17,8 @@
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/aio-mcp/codeintelligence-csharp</RepositoryUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <AssemblyVersion>1.1.0.0</AssemblyVersion>
-        <FileVersion>1.1.0.0</FileVersion>
+        <AssemblyVersion>1.2.0.0</AssemblyVersion>
+        <FileVersion>1.2.0.0</FileVersion>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -39,7 +39,7 @@
     </ItemGroup>
 
     <ItemGroup Condition="'$(UseLocalCodeIntelligenceSdk)' != 'true'">
-        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.0.2" />
+        <PackageReference Include="AioMcp.Plugins.CodeIntelligence.Sdk" Version="1.1.0" />
         <PackageReference Include="AIO.Sdk" Version="0.0.4" />
     </ItemGroup>
 

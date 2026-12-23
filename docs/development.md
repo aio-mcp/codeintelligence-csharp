@@ -40,7 +40,7 @@ The test prints the temporary project path, initial and edited files, symbol sea
 
 ### Local Code Intelligence projects
 
-By default the module references the published `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.2` NuGet package. When the sibling `../codeintelligence` repository is present, the test project references the local Code Intelligence plugin project automatically. You can also force local SDK/project references explicitly:
+By default the module references the published `AioMcp.Plugins.CodeIntelligence.Sdk` `1.1.0` NuGet package. When the sibling `../codeintelligence` repository is present, the test project references the local Code Intelligence plugin project automatically. You can also force local SDK/project references explicitly:
 
 ```bash
 dotnet test CodeIntelligence.CSharp.slnx -p:UseLocalCodeIntelligenceSdk=true
@@ -53,7 +53,7 @@ Without the sibling repository, the test project references the published `AioMc
 Install the published plugin globally for normal use:
 
 ```bash
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.2.0 --grant --trust
 ```
 
 Omit the version to install the latest published release. The install can be verified with `get_platform_status` through an MCP client or by inspecting plugin diagnostics in `~/.aiomcp/logs/aio.log`.

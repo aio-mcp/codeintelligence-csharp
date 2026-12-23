@@ -1,7 +1,7 @@
 {
   "id": "aio.code-intelligence.csharp",
   "name": "AIO Code Intelligence — C#",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "C# language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured build diagnostics and focused C# engineering guidance.",
   "publisher": "aio-plugins",
   "sdkVersion": "1.0.0",
@@ -10,7 +10,7 @@
   "dependencies": [
     {
       "id": "aio.code-intelligence",
-      "version": ">=1.0.2",
+      "version": ">=1.1.0",
       "optional": false
     }
   ],

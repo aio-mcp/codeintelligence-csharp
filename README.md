@@ -28,8 +28,8 @@ The C# module is a global AIO MCP plugin. Install it once and use it from every 
 ```bash
 dotnet tool install --global AIO.Core
 
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.0.2 --grant --trust
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.2.0 --grant --trust
 ```
 
 `aio-mcp` downloads the NuGet packages, resolves dependencies and installs the plugins into the global `~/.aiomcp/extensions/` directory. The C# plugin declares a dependency on `aio.code-intelligence`, so both are installed globally once. See the [installation guide](https://aio-mcp.github.io/codeintelligence-csharp/install/) for details.
@@ -65,7 +65,7 @@ dotnet test CodeIntelligence.CSharp.slnx \
   --logger "console;verbosity=detailed"
 ```
 
-The project references the published NuGet package `AioMcp.Plugins.CodeIntelligence.Sdk` `1.0.2` by default. When the sibling `../codeintelligence` repository is present, tests use its local plugin project automatically; to use the local SDK explicitly:
+The project references the published NuGet package `AioMcp.Plugins.CodeIntelligence.Sdk` `1.1.0` by default. When the sibling `../codeintelligence` repository is present, tests use its local plugin project automatically; to use the local SDK explicitly:
 
 ```bash
 dotnet test CodeIntelligence.CSharp.slnx -p:UseLocalCodeIntelligenceSdk=true

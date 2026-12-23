@@ -28,7 +28,7 @@ The C# module is a global AIO MCP plugin. Install it once and use it from every 
 ```bash
 dotnet tool install --global AIO.Core
 
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.1.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.2.0 --grant --trust
 aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.2.0 --grant --trust
 ```
 

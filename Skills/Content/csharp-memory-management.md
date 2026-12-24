@@ -2,6 +2,10 @@
 
 Allocation awareness matters on high-throughput or latency-sensitive paths, but GC is efficient for typical applications. Optimise after profiling shows allocation/GC pressure.
 
+## Runtime and layout depth
+
+For the mechanisms behind these techniques, see `csharp-gc-internals` (generational GC, allocation contexts, LOH/POH, write barriers, finalization, GC modes/diagnostics), `csharp-unsafe-memory-layout` (pointers, `fixed`, `ref` lifetimes, `stackalloc`, `Unsafe`/`MemoryMarshal`, struct layout/alignment), `csharp-simd-intrinsics` (vectorised buffer processing), and `csharp-collections-internals` (contiguous vs linked structures and allocation behaviour). For server response buffers specifically, `csharp-kestrel-response-writers` covers Kestrel's pooled `PipeWriter`/`BodyWriter`, `ArrayPool`/`IBufferWriter<byte>` ownership and JSON streaming without intermediate arrays. Use them to explain why a technique reduces allocations or improves locality, and verify the effect with `csharp-benchmarking`.
+
 ## Value types vs reference types
 
 - **Reference types (classes/arrays/strings):** heap allocated, GC-managed, reference semantics. Default for behaviour-rich objects and shared state.

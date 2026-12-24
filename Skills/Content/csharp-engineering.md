@@ -24,6 +24,14 @@ Professional C# code is:
 | Security review | `csharp-security`, `csharp-errors-and-resources` |
 | Prepare CI or release | `csharp-build-and-ci`, `csharp-static-analysis` |
 | Legacy code / risky change | `csharp-technical-debt`, `csharp-unit-testing` |
+| Understand IL, JIT output or runtime codegen | `csharp-il`, `csharp-jit-compilation`, `csharp-dynamic-methods`, `csharp-source-generators` |
+| Reflection, metadata, trimming or AOT | `csharp-reflection-and-metadata`, `csharp-source-generators`, `csharp-native-interop` |
+| GC, unsafe memory, layout or SIMD | `csharp-gc-internals`, `csharp-unsafe-memory-layout`, `csharp-simd-intrinsics` |
+| Advanced DI composition or performance | `csharp-di-internals`, `csharp-di-architecture`, `csharp-di-performance` |
+| Async/threading internals or collections internals | `csharp-async-internals`, `csharp-collections-internals` |
+| Native interop or deep benchmarking/profiling | `csharp-native-interop`, `csharp-benchmarking` |
+| Build an ASP.NET Core backend on Kestrel | `csharp-kestrel-backends`, `csharp-kestrel-response-writers`, `csharp-dependency-injection`, `csharp-security` |
+| High-performance Kestrel responses or streaming | `csharp-kestrel-response-writers`, `csharp-memory-management`, `csharp-async-internals`, `csharp-benchmarking` |
 
 Load only the skills that fit the task. When a task spans disciplines, load the smallest useful set and resolve conflicts using the project's actual constraints.
 

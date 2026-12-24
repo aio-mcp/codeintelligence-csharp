@@ -2,6 +2,18 @@
 
 Dependency injection is a technique for supplying collaborators explicitly; a DI container is optional tooling. Use it to make dependencies visible, control lifetimes and compose at startup.
 
+## Inversion of control and dependency graphs
+
+Inversion of control means application code does not construct its collaborators; the composition root builds a dependency graph (objects depending on abstractions/other objects) and supplies them. The graph should be acyclic and its dependency direction should follow architectural boundaries; lifetimes flow from long-lived consumers to equal-or-shorter-lived dependencies (a singleton must not capture a scoped service).
+
+Prefer interface or delegate abstractions where a real seam exists (alternative implementation, test double, boundary), not for every class. Required dependencies should be visible in the constructor so the dependency graph is readable and testable; optional/ambient concerns belong in explicit options or parameters where practical.
+
+Injection styles:
+
+- **Constructor injection**: default for required dependencies; compile-time clarity and works with manual composition and every container.
+- **Property injection**: sets dependencies after construction; supported by some third-party containers/frameworks and useful for framework-managed objects, but hidden optional dependencies are easy to forget and harder to test. Built-in `Microsoft.Extensions.DependencyInjection` does not automatically populate arbitrary properties; use constructor injection or explicit initialization.
+- **Method injection**: passing dependencies to a method/action at the point of use (for example parameter binding attributes or explicit method arguments); useful for per-call/services callbacks, not a substitute for constructor injection of core collaborators.
+
 ## Constructor injection and composition
 
 Inject required dependencies via constructors (or primary constructors where they improve readability and match project language version). Keep constructors honest: many dependencies usually signal a class with too many responsibilities—consider splitting it rather than hiding dependencies behind `IServiceProvider`.
@@ -51,6 +63,23 @@ Prefer constructing the system under test directly with explicit fakes; containe
 
 Manual composition (`new OrderService(new SqlOrderRepository(connectionString))`) is simpler than a container for a small CLI/library. Introduce container when host framework already provides it or lifetime/scope management genuinely pays off.
 
+## Advanced DI specialisation
+
+The built-in container is more than a dictionary of types. Its resolution pipeline, call-site caching, scopes, keyed services, disposal tracking and validation rules are covered in `csharp-di-internals`. Use that skill when diagnosing captive dependencies, disposal lifetimes, open generics or `ValidateOnBuild`/`ValidateScopes` behaviour.
+
+Keyed services (.NET 8+) complement multiple-implementation resolution when callers need a named implementation:
+
+```csharp
+services.AddKeyedSingleton<IClock, SystemClock>("system");
+services.AddKeyedSingleton<IClock, FakeClock>("test");
+
+public sealed class Scheduler([FromKeyedServices("system")] IClock clock) { /* ... */ }
+```
+
+Use `IEnumerable<T>` for "all implementations" strategies and keyed services for named ones. For decorators, strategy selection, module registration, assembly scanning, plugin loading and circular dependencies, see `csharp-di-architecture`. For startup/resolution costs, benchmarking, source-generated/compile-time alternatives and manual composition trade-offs, see `csharp-di-performance`.
+
+Disposal ownership matters: dispose scopes and providers deterministically (`await using` when `IAsyncDisposable` services are tracked); services passed as existing instances are caller-owned, and disposable transients are tracked by their owning scope until disposal. Validate the real graph in tests with `ValidateScopes` and `ValidateOnBuild`.
+
 ## Validation
 
 - No service-locator calls in business logic; no `BuildServiceProvider()` in app code.
@@ -58,3 +87,4 @@ Manual composition (`new OrderService(new SqlOrderRepository(connectionString))`
 - Configuration is typed, validated and documented; secrets are external.
 - Logs are structured, level-appropriate and free of sensitive data.
 - Unit tests construct dependencies explicitly; integration tests exercise real wiring.
+- Scopes/providers are disposed on every path, including async disposal; no captive or leaked disposable transients remain.

@@ -2,6 +2,10 @@
 
 Choose collections for the operation you perform most, and use LINQ when it makes intent clearer. Understand deferred execution and allocation costs before optimising.
 
+## Collection internals
+
+For implementation-level details—`List<T>` growth/locality, `Dictionary`/`HashSet` hashing and chaining/resizing, immutable/frozen/concurrent collection trade-offs, cache-friendly struct layouts, custom collection invariants and benchmarking methodology—see `csharp-collections-internals`. Use this skill to choose the right abstraction first, then consult internals when measurements show collection cost is material.
+
 ## Choosing a collection
 
 | Need | Prefer | Notes |

@@ -29,6 +29,19 @@ A hot path is code executed frequently or on latency/throughput-sensitive operat
 - Vectorisation (`Vector<T>`, `System.Numerics`, `System.Runtime.Intrinsics`/`TensorPrimitives`) only for numeric hot paths where benchmarks prove substantial benefit and code remains maintainable.
 - Memory locality: arrays/contiguous data may beat linked structures/object graphs; measure cache misses/profiling.
 
+## Advanced runtime and systems performance
+
+When profiling points below the C# surface, follow the evidence into the runtime skills rather than guessing:
+
+- **JIT/native codegen**: `csharp-jit-compilation` explains tiered compilation, PGO, inlining/devirtualization and investigating disassembly; `csharp-il` shows the IL input and `csharp-dynamic-methods` covers runtime emission alternatives.
+- **Memory and GC**: `csharp-gc-internals` covers allocation contexts, generations, LOH/POH, write barriers, finalization and GC diagnostics; `csharp-unsafe-memory-layout` covers pointers, ref lifetimes, stackalloc and struct layout when copying/checks dominate measured cost.
+- **Vectorisation**: `csharp-simd-intrinsics` covers `Vector<T>`, fixed-width vectors and hardware intrinsics, scalar tails and SIMD benchmarking.
+- **Runtime composition**: `csharp-di-performance` covers DI startup/resolution costs and compile-time/manual composition alternatives.
+- **HTTP backends**: `csharp-kestrel-backends` covers Kestrel hosting, middleware, limits, proxy trust, observability and graceful shutdown; `csharp-kestrel-response-writers` covers `BodyWriter`/`PipeWriter`, pooled response I/O, streaming/backpressure and avoiding response allocations.
+- **Methods and measurement**: `csharp-benchmarking` covers BenchmarkDotNet methodology, dead-code/constant-folding pitfalls, profiling with `dotnet-trace`/`dotnet-counters`/heap tools and interpreting results.
+
+Only escalate to these low-level tools when measurements show the bottleneck is there; changing runtime configuration or writing unsafe/emitted code adds significant maintenance and portability risk.
+
 ## Don't compromise maintainability speculatively
 
 Micro-optimisations like manual inlining, unsafe code, custom allocators, pooling or replacing LINQ make code harder to reason about. Apply only on measured hot paths with clear gain and tests. Prefer algorithmic/big-O improvements over micro-tuning when both available.

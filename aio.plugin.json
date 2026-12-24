@@ -1,7 +1,7 @@
 {
   "id": "aio.code-intelligence.csharp",
   "name": "AIO Code Intelligence — C#",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "C# language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured build diagnostics and focused C# engineering guidance.",
   "publisher": "aio-plugins",
   "sdkVersion": "1.0.0",
@@ -48,7 +48,24 @@
       "csharp-code-quality",
       "csharp-security",
       "csharp-build-and-ci",
-      "csharp-technical-debt"
+      "csharp-technical-debt",
+      "csharp-il",
+      "csharp-dynamic-methods",
+      "csharp-jit-compilation",
+      "csharp-reflection-and-metadata",
+      "csharp-gc-internals",
+      "csharp-unsafe-memory-layout",
+      "csharp-simd-intrinsics",
+      "csharp-di-internals",
+      "csharp-di-architecture",
+      "csharp-di-performance",
+      "csharp-async-internals",
+      "csharp-collections-internals",
+      "csharp-source-generators",
+      "csharp-native-interop",
+      "csharp-benchmarking",
+      "csharp-kestrel-backends",
+      "csharp-kestrel-response-writers"
     ]
   }
 }

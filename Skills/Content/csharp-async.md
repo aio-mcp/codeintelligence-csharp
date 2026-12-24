@@ -2,6 +2,10 @@
 
 Async is for non-blocking waiting (I/O, timers, remote calls). Concurrency/thread safety is a separate discipline; see `csharp-concurrency`.
 
+## Runtime internals
+
+For the mechanics behind async execution—compiler-generated state machines, awaiter protocols, `SynchronizationContext`/`ExecutionContext` flow, thread-pool scheduling/work stealing, continuations, `TaskCompletionSource` options, `ValueTask`/`IValueTaskSource` pooling and diagnostics—see `csharp-async-internals`. Use `csharp-async` for API/usage rules and `csharp-concurrency` for thread-safety primitives; async concurrency control and data-race safety are separate concerns.
+
 ## Core rules
 
 - **Async all the way:** avoid sync-over-async (`.Result`, `.Wait()`, `GetAwaiter().GetResult()`) which risks deadlocks and thread starvation. Expose async APIs and make callers async.

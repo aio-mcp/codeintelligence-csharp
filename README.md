@@ -29,14 +29,14 @@ The C# module is a global AIO MCP plugin. Install it once and use it from every 
 dotnet tool install --global AIO.Core
 
 aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence@1.2.0 --grant --trust
-aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.2.0 --grant --trust
+aio-mcp install nuget:AioMcp.Plugins.CodeIntelligence.CSharp@1.3.0 --grant --trust
 ```
 
 `aio-mcp` downloads the NuGet packages, resolves dependencies and installs the plugins into the global `~/.aiomcp/extensions/` directory. The C# plugin declares a dependency on `aio.code-intelligence`, so both are installed globally once. See the [installation guide](https://aio-mcp.github.io/codeintelligence-csharp/install/) for details.
 
 ## Features
 
-- **C# engineering skills** — 22 focused, individually loadable skills covering SOLID, DRY, KISS, YAGNI, architecture, project structure, API design, modern C#, LINQ/collections, async, concurrency, DI/logging, testing, performance, memory, static analysis, code quality, security, build/CI and technical debt, exposed through the existing AIO MCP skill registry.
+- **C# engineering skills** — 39 focused, individually loadable skills covering SOLID, DRY, KISS, YAGNI, architecture, project structure, API design, modern C#, LINQ/collections, async, concurrency, DI/logging, testing, performance, memory, static analysis, code quality, security, build/CI and technical debt, plus advanced .NET runtime and engineering expertise: CIL/IL inspection, dynamic method generation, JIT compilation, reflection/metadata, GC internals, unsafe code/memory layout, SIMD/hardware intrinsics, DI internals/architecture/performance, async internals, collections internals, source generators, native interop, benchmarking, Kestrel backend engineering and pooled response writers. All are exposed through the existing AIO MCP skill registry.
 - **C# project inspection** — `codeintelligence.csharp.project.inspect` reports target frameworks, language version, nullable/analyzer settings, packages, project references, test projects and `.editorconfig` diagnostics.
 - **Structured build diagnostics** — `codeintelligence.csharp.diagnostics` runs `dotnet build` and returns compiler/analyzer/MSBuild diagnostics with id, severity, file, line, column, origin and suggested remediation.
 - **Targeted symbol context** — generic `codeintelligence.symbol.context` returns a symbol declaration, enclosing containers, sibling members and cross-file references for focused investigation.
@@ -97,7 +97,7 @@ aio-mcp --plugin ../codeintelligence/modules/AioPlugin/Source --project ./sample
 - [Introduction](https://aio-mcp.github.io/codeintelligence-csharp/) — overview and quick start.
 - [Installation](https://aio-mcp.github.io/codeintelligence-csharp/install/) — NuGet install and local loading.
 - [Features](https://aio-mcp.github.io/codeintelligence-csharp/features/) — tokenisation, grammar, symbols, reads, edits, project inspection and diagnostics.
-- [C# Engineering Skills](https://aio-mcp.github.io/codeintelligence-csharp/skills/) — the 22 skills and how to discover/load them through MCP.
+- [C# Engineering Skills](https://aio-mcp.github.io/codeintelligence-csharp/skills/) — the 39 skills (including runtime internals, DI, async, interop, benchmarking, Kestrel backends and pooled response writers) and how to discover/load them through MCP.
 - [Development & Testing](https://aio-mcp.github.io/codeintelligence-csharp/development/) — build, tests, local workflows and releases.
 - [AIO Code Intelligence](https://aio-mcp.github.io/code-intelligence/) — the host plugin and SDK documentation.
 

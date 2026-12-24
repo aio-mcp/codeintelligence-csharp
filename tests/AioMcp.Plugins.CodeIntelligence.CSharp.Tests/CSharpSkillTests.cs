@@ -14,7 +14,13 @@ namespace AioMcp.Plugins.CodeIntelligence.CSharp.Tests
             "csharp-language-and-types", "csharp-linq-and-collections", "csharp-errors-and-resources",
             "csharp-async", "csharp-concurrency", "csharp-dependency-injection", "csharp-unit-testing",
             "csharp-performance", "csharp-memory-management", "csharp-static-analysis",
-            "csharp-code-quality", "csharp-security", "csharp-build-and-ci", "csharp-technical-debt"
+            "csharp-code-quality", "csharp-security", "csharp-build-and-ci", "csharp-technical-debt",
+            "csharp-il", "csharp-dynamic-methods", "csharp-jit-compilation",
+            "csharp-reflection-and-metadata", "csharp-gc-internals", "csharp-unsafe-memory-layout",
+            "csharp-simd-intrinsics", "csharp-di-internals", "csharp-di-architecture",
+            "csharp-di-performance", "csharp-async-internals", "csharp-collections-internals",
+            "csharp-source-generators", "csharp-native-interop", "csharp-benchmarking",
+            "csharp-kestrel-backends", "csharp-kestrel-response-writers"
         ];
 
         /// <summary>Verifies the plugin registers every skill and both language-specific capabilities.</summary>
@@ -61,6 +67,27 @@ namespace AioMcp.Plugins.CodeIntelligence.CSharp.Tests
                 Assert.Contains(".cs", skill.FileTypes);
                 Assert.NotEmpty(skill.Examples);
                 Assert.NotEmpty(skill.WorkflowGuidance);
+            }
+        }
+
+        /// <summary>Verifies declared skill dependencies point at skills registered by the plugin.</summary>
+        [Fact]
+        public void Every_skill_dependency_references_a_registered_skill()
+        {
+            var builder = new PluginBuilder();
+            new CSharpPlugin().Configure(builder);
+
+            var registeredIds = builder.Skills
+                .Select(item => item.Descriptor.Id)
+                .ToHashSet(StringComparer.Ordinal);
+
+            foreach (var registration in builder.Skills)
+            {
+                foreach (var dependency in registration.Descriptor.Dependencies)
+                {
+                    Assert.True(registeredIds.Contains(dependency),
+                        $"{registration.Descriptor.Id} depends on unregistered skill '{dependency}'.");
+                }
             }
         }
     }
